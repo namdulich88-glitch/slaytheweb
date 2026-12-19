@@ -5,7 +5,7 @@ export default {
 	target: 'enemy',
 	damage: 16,
 	description: 'Deal 16 damage with a precise sword strike.',
-	image: 'the-angel-of-death.jpg',
+	image: 'wuxia-chang-kiem.svg',
 }
 
 export const upgrade = (card) => ({
