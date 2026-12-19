@@ -5,7 +5,7 @@ export default {
 	target: 'player',
 	block: 9,
 	description: 'Gain 9 Block as you evade the incoming attack.',
-	image: 'angel-messenger.jpg',
+	image: 'wuxia-khinh-cong.svg',
 }
 
 export const upgrade = (card) => ({
