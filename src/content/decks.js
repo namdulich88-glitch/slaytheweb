@@ -9,14 +9,14 @@
 /** @type {Deck} */
 export const deck1 = {
 	id: 'classic',
-	name: 'Vo Lam Co Ban',
-	cards: ['Defend', 'Defend', 'Defend', 'Defend', 'Strike', 'Strike', 'Strike', 'Strike', 'Strike', 'Giang Long Thap Bat Chuong', 'Da Cau Bong Phap', 'Lang Ba Vi Bo'],
+	name: 'Võ Lâm Cơ Bản',
+	cards: ['Defend', 'Defend', 'Defend', 'Strike', 'Strike', 'Strike', 'Strike', 'Giang Long Thap Bat Chuong', 'Da Cau Bong Phap', 'Lang Ba Vi Bo', 'Vo Dang Truong Quyen', 'Hoa Son Kiem Phap', 'Nhat Duong Chi', 'Than Hanh Bach Bien'],
 }
 
 /** @type {Deck} */
 export const deck2 = {
 	id: 'one-of-each',
-	name: 'One of each',
+	name: 'Bách Gia Võ Học',
 	cards: [
 		'Adrenaline',
 		'Bash',
