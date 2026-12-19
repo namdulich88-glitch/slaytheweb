@@ -82,6 +82,7 @@ export default class SplashScreen extends Component {
 								`
 						}
 						<li><a class="Button" href="/collection">Bộ sưu tập</a></li>
+						<li><a class="Button" href="/play">Vào game – Chiến đấu ngay</a></li>
 						<li><a class="Button" href="/vo-lam">Nhân vật & trang bị võ lâm</a></li>
 						<li>
 							<a class="Button" href="/stats"
