@@ -174,3 +174,45 @@ bosses['Slime King'] = MonsterRoom(
 		],
 	}),
 )
+
+
+// --- Wuxia encounter roster ---
+monsters['Cai Bang De Tu'] = MonsterRoom(
+ Monster({name:'Cái Bang Đệ Tử',sprite:[0,2],hp:random(16,21),intents:[{damage:6},{block:5},{damage:8}]}),
+)
+monsters['Toan Chan Dao Si'] = MonsterRoom(
+ Monster({name:'Toàn Chân Đạo Sĩ',sprite:[4,0],hp:random(22,28),intents:[{block:8},{damage:8},{damage:10}]}),
+)
+monsters['Tay Vuc Doc Su'] = MonsterRoom(
+ Monster({name:'Tây Vực Độc Sư',sprite:[5,4],hp:random(25,30),intents:[{weak:1},{damage:9},{damage:7}]}),
+)
+monsters['Minh Giao Ho Phap'] = MonsterRoom(
+ Monster({name:'Minh Giáo Hộ Pháp',sprite:[0,3],hp:random(30,36),intents:[{damage:9},{block:10},{damage:12}]}),
+)
+monsters['Ngu Doc De Tu'] = MonsterRoom(
+ Monster({name:'Ngũ Độc Đệ Tử',sprite:[5,2],hp:random(24,30),intents:[{weak:1},{damage:8},{damage:11}]}),
+)
+elites['Vo Dang Truong Lao'] = MonsterRoom(
+ Monster({name:'Võ Đang Trưởng Lão',sprite:[4,3],hp:58,intents:[{block:12},{damage:14},{damage:10,block:8}]}),
+)
+elites['Kim Luân Pháp Vương'] = MonsterRoom(
+ Monster({name:'Kim Luân Pháp Vương',sprite:[8,2],hp:78,intents:[{damage:13},{block:12},{damage:18},{weak:1}]}),
+)
+elites['Au Duong Khac'] = MonsterRoom(
+ Monster({name:'Âu Dương Khắc',sprite:[5,3],hp:64,intents:[{weak:1},{damage:12},{damage:16}]}),
+)
+bosses['Ta Lanh Thien'] = MonsterRoom(
+ Monster({name:'Tả Lãnh Thiền',sprite:[4,3],hp:132,intents:[{block:14},{damage:18},{damage:13,block:8},{vulnerable:2},{damage:22}]}),
+)
+bosses['Au Duong Phong'] = MonsterRoom(
+ Monster({name:'Âu Dương Phong',sprite:[5,4],hp:145,intents:[{weak:2},{damage:18},{block:16},{damage:24}]}),
+)
+bosses['Tao Dia Tang'] = MonsterRoom(
+ Monster({name:'Tảo Địa Tăng',sprite:[4,0],hp:168,intents:[{block:20},{damage:20},{damage:16,block:12},{weak:2},{damage:28}]}),
+)
+bosses['Thanh Con'] = MonsterRoom(
+ Monster({name:'Thành Côn',sprite:[5,3],hp:138,intents:[{weak:1},{damage:17},{vulnerable:2},{damage:23}]}),
+)
+bosses['Dong Phuong Bat Bai'] = MonsterRoom(
+ Monster({name:'Đông Phương Bất Bại',sprite:[5,2],hp:190,intents:[{damage:18},{damage:22},{block:18},{damage:28},{weak:2},{damage:32}]}),
+)
