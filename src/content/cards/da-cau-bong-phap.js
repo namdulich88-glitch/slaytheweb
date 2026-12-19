@@ -6,7 +6,7 @@ export default {
 	damage: 7,
 	powers: {weak: 1},
 	description: 'Deal 7 damage and weaken the enemy.',
-	image: 'angel-messenger.jpg',
+	image: 'wuxia-chuong-phap.svg',
 }
 
 export const upgrade = (card) => ({
