@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, wuxia-prototype ]
   pull_request:
     branches: [ main ]
 
@@ -27,6 +27,9 @@ jobs:
 
     - name: Run tests
       run: bun run test
+
+    - name: Build static site
+      run: bun run build
 
   lint:
     runs-on: ubuntu-latest
