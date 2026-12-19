@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro'
+import {wuxiaHeroes} from '../../content/wuxia-roster.js'
+import {wuxiaEquipment} from '../../content/wuxia-equipment.js'
+import {wuxiaWorld} from '../../content/wuxia-world.js'
+import '../styles/index.css'
+---
+<Layout title="Nhân vật & trang bị – Võ Lâm Thẻ Bài">
+ <main class="lore">
+  <header><a href="/">← Trở về đại sảnh</a><p class="eyebrow">GIANG HỒ · KIM DUNG</p><h1>Võ Lâm Thẻ Bài</h1><p>Danh sách hiệp khách, bí kíp, thần binh và những vùng đất đang chờ khai phá.</p></header>
+  <section><h2>Hiệp khách</h2><div class="grid heroes">{wuxiaHeroes.map((hero) => <article><span class="rank">{hero.title}</span><h3>{hero.name}</h3><p>{hero.school}</p><p>{hero.style}</p><dl><div><dt>Sinh lực</dt><dd>{hero.hp}</dd></div><div><dt>Nội tại</dt><dd>{hero.passive}</dd></div><div><dt>Tuyệt kỹ</dt><dd>{hero.signature}</dd></div></dl></article>)}</div></section>
+  <section><h2>Thần binh & bí kíp</h2><div class="grid gear">{wuxiaEquipment.map((item) => <article><span class="rank">{item.rarity} · {item.slot}</span><h3>{item.name}</h3><p>{item.lore}</p><p class="bonus">Thuộc tính: {Object.entries(item.bonus).map(([k,v]) => k + ' +' + v).join(' · ')}</p></article>)}</div></section>
+  <section><h2>Bản đồ giang hồ</h2><div class="grid regions">{wuxiaWorld.regions.map((region) => <article><span class="rank">HỒI {region.chapter}</span><h3>{region.name}</h3><p>{region.description}</p><p>Boss dự kiến: <strong>{region.boss}</strong></p></article>)}</div></section>
+  <footer>Prototype nội dung đang phát triển. Các nhân vật, trang bị và vùng đất trong trang này là danh mục thiết kế; chưa phải toàn bộ hệ thống chọn nhân vật / trang bị trong trận.</footer>
+ </main>
+</Layout>
+<style>
+.lore{min-height:100vh;padding:clamp(1rem,4vw,4rem);color:#ead9b6;background:linear-gradient(#121c22dd,#121c22f2),url('/images/scenes/wuxia-mountains.svg') center/cover fixed;font-family:Georgia,'Times New Roman',serif}
+.lore header{max-width:1100px;margin:0 auto 3rem;text-align:center}.lore header>a{color:#e1c58f}.eyebrow,.rank{letter-spacing:.14em;color:#d9b879;font-size:.75rem;text-transform:uppercase}.lore h1{font-size:clamp(2.5rem,6vw,5rem);margin:.5rem}.lore section{max-width:1200px;margin:3rem auto}.lore h2{border-bottom:1px solid #98774c;padding-bottom:.7rem;font-size:2rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}.grid article{background:linear-gradient(145deg,#e1d0aa,#a78a61);color:#282019;padding:1.2rem;border:2px solid #6f4d2e;box-shadow:0 12px 30px #0006}.grid h3{margin:.5rem 0;font-size:1.35rem}.grid p{line-height:1.5}.grid dl{margin:1rem 0 0}.grid dl div{margin:.5rem 0}.grid dt{font-weight:bold;color:#68472a}.grid dd{margin:0}.bonus{font-weight:bold;color:#694528}.lore footer{max-width:1000px;margin:4rem auto 1rem;text-align:center;color:#cbb990;font-size:.9rem}
+</style>
