@@ -65,9 +65,9 @@ export default class SplashScreen extends Component {
 
 		return html`
 			<article class="Splash Container Container--vcenter">
-				<img class="Splash-spoder" src="/images/spoder.png" title="Oh hello" />
+				<div class="Splash-spoder" aria-hidden="true"></div>
 				<div class="Box">
-					<h1 class="Title Splash-title">Slay the Web</h1>
+					<h1 class="Title Splash-title">Võ Lâm Thẻ Bài</h1>
 					<ul class="Options">
 						${
 							location.hash
@@ -78,14 +78,15 @@ export default class SplashScreen extends Component {
 									<li><button class="Button" onClick=${() => this.props.onNewGame()}>New Game</button></li>
 								`
 								: html`
-									<li><button class="Button primary" autofocus onClick=${() => this.props.onNewGame()}>Play</button></li>
-									<li><button class="Button" onClick=${this.startDeckSelection}>Play custom deck</button></li>
+									<li><button class="Button primary" autofocus onClick=${() => this.props.onNewGame()}>Bắt đầu hành trình</button></li>
+									<li><button class="Button" onClick=${this.startDeckSelection}>Chọn bộ bài</button></li>
 									<li><hr /></li>
 									<li><a class="Button" href="/?debug&tutorial">Tutorial</a></li>
-									<li><a class="Button" href="/deck-builder">Deck Builder</a></li>
+									<li><a class="Button" href="/deck-builder">Rèn luyện bộ bài</a></li>
 								`
 						}
-						<li><a class="Button" href="/collection">Collection</a></li>
+						<li><a class="Button" href="/collection">Bộ sưu tập</a></li>
+						<li><a class="Button" href="/vo-lam">Nhân vật & trang bị võ lâm</a></li>
 						<li>
 							<a class="Button" href="/stats"
 								>Highscores
