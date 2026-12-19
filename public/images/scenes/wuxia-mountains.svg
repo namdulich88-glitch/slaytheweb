@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111b2b"/><stop offset=".55" stop-color="#39495a"/><stop offset="1" stop-color="#b58a57"/></linearGradient><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#e6d6b2" stop-opacity=".02"/><stop offset="1" stop-color="#e6d6b2" stop-opacity=".55"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><circle cx="1190" cy="170" r="92" fill="#e8d8ae" opacity=".8"/>
+<path d="M0 560 220 270 360 460 570 190 790 500 1010 260 1210 520 1430 220 1600 500V900H0Z" fill="#182c35"/>
+<path d="m0 660 250-230 160 160 260-300 220 300 190-180 250 210 270-260v540H0Z" fill="#29434a"/>
+<path d="M0 760q220-110 440-20t420-10 390 20 350-50v200H0Z" fill="#172b2c"/>
+<g fill="#101f22"><path d="M1180 620h260v-180h-40v-70h-180v70h-40z"/><path d="M1130 450 1310 330l180 120z"/><path d="M1230 620v-90h50v90z"/></g>
+<g fill="#d9c49b" opacity=".8"><path d="M0 570q260-60 510 0t520 0 570 0v34q-300 60-550 0t-520 0-530 0z"/><path d="M0 690q260-50 510 0t520 0 570 0v25q-300 40-550 0t-520 0-530 0z"/></g>
+<g stroke="#0d1c20" stroke-width="9" fill="none"><path d="M90 900q-40-210 20-400m-10 180-65-65m70 20 55-70M240 900q-20-170 40-330m-25 190-60-50m65-20 65-80"/></g>
+<rect width="1600" height="900" fill="url(#mist)"/>
+</svg>
