@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="Võ Lâm Thẻ Bài – Đại Chiến Giang Hồ">
+<main class="game">
+ <header class="top"><div><p class="eyebrow">GIANG HỒ · HÀNH TRÌNH HIỆP KHÁCH</p><h1>VÕ LÂM THẺ BÀI</h1><p class="sub">Đại Chiến Giang Hồ · Deck-building roguelike</p></div><div class="top-actions"><button id="save">Lưu tiến trình</button><button id="reset">Chơi mới</button></div></header>
+ <nav class="tabs"><button class="tab active" data-tab="battle">Chiến đấu</button><button class="tab" data-tab="hero">Hiệp khách</button><button class="tab" data-tab="inventory">Túi đồ & trang bị</button><button class="tab" data-tab="codex">Giang hồ</button></nav>
+ <section id="battle" class="panel active">
+  <div class="arena">
+   <div class="enemy" id="enemy"><div class="enemy-art" id="enemy-art">☯</div><div class="enemy-info"><h2 id="enemy-name">Tả Lãnh Thiền</h2><p id="enemy-title">Chưởng môn Tung Sơn · Boss</p><div class="bar"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small><p class="intent" id="intent">Ý đồ: chuẩn bị xuất chiêu</p></div></div>
+   <div class="hero-combat"><div class="portrait" id="battle-portrait">郭</div><div class="hero-info"><h2 id="battle-name">Quách Tĩnh</h2><p id="battle-title">Bắc Hiệp</p><div class="bar"><i id="player-hp"></i></div><small id="player-hp-text"></small><div class="stats"><span>⚡ <b id="energy">3</b></span><span>🛡 <b id="block">0</b></span><span>💰 <b id="gold">50</b></span><span>🏆 <b id="wins">0</b></span></div></div></div>
+  </div>
+  <div class="combat-tools"><span id="turn-label">Lượt 1</span><span id="status">Chọn thẻ để xuất chiêu.</span><button id="end-turn" class="primary">Kết thúc lượt →</button></div>
+  <div id="hand" class="hand"></div>
+  <div class="log" id="log" aria-live="polite">Gió núi thổi qua đại điện. Trận chiến bắt đầu!</div>
+ </section>
+ <section id="hero" class="panel">
+  <h2>Chọn hiệp khách</h2><p class="muted">Mỗi nhân vật có sinh lực, nội công, nội tại và tuyệt kỹ riêng.</p><div class="hero-grid" id="hero-grid"></div>
+  <div class="skill-box"><h3>Tuyệt kỹ nhân vật</h3><p id="skill-desc">Chọn một hiệp khách để xem tuyệt kỹ.</p><button id="use-skill" class="primary">Thi triển tuyệt kỹ</button></div>
+ </section>
+ <section id="inventory" class="panel">
+  <div class="inventory-layout"><div><h2>Trang bị đang mặc</h2><div class="slots" id="slots"></div></div><div><h2>Túi đồ</h2><p class="muted">Chọn trang bị trong túi rồi nhấn Trang bị. Thuộc tính được cộng trực tiếp vào nhân vật.</p><div id="bag" class="gear-grid"></div></div></div>
+ </section>
+ <section id="codex" class="panel">
+  <h2>Bản đồ giang hồ</h2><div class="regions" id="regions"></div><h2>Danh sách boss</h2><div class="bosses" id="bosses"></div>
+ </section>
+ <footer>Võ Lâm Thẻ Bài · Bản chơi thử offline · Tiến trình được lưu trên trình duyệt của máy bạn.</footer>
+</main>
+<script>
+const heroes=[
+{id:'quach',name:'Quách Tĩnh',title:'Bắc Hiệp',glyph:'郭',hp:100,skill:'Giáng Long Thập Bát Chưởng',desc:'Gây 22 sát thương, nhận 8 hộ thể. Nội tại: +2 sát thương chưởng pháp.',passive:'Chưởng pháp +2 sát thương',skillType:'strike',bonus:{attack:2}},
+{id:'hoang',name:'Hoàng Dung',title:'Bang chủ Cái Bang',glyph:'黃',hp:82,skill:'Đả Cẩu Bổng Pháp',desc:'Gây 14 sát thương, làm địch suy yếu và rút thêm 1 thẻ.',passive:'Đầu mỗi trận nhận 1 năng lượng',skillType:'trick',bonus:{energy:1}},
+{id:'duong',name:'Dương Quá',title:'Thần Điêu Đại Hiệp',glyph:'楊',hp:94,skill:'Ám Nhiên Tiêu Hồn Chưởng',desc:'Gây 25 sát thương. Nếu địch đang suy yếu, gây thêm 8.',passive:'Đòn đánh thứ ba mỗi lượt +5 sát thương',skillType:'strike',bonus:{third:5}},
+{id:'tieu',name:'Tiểu Long Nữ',title:'Cổ Mộ Long Nữ',glyph:'龍',hp:84,skill:'Ngọc Nữ Tâm Kinh',desc:'Nhận 18 hộ thể và né đòn kế tiếp.',passive:'Lượt đầu nhận 8 hộ thể',skillType:'guard',bonus:{firstBlock:8}},
+{id:'truong',name:'Trương Vô Kỵ',title:'Minh Giáo Giáo Chủ',glyph:'張',hp:102,skill:'Cửu Dương Thần Công',desc:'Hồi 18 sinh lực và nhận 10 hộ thể.',passive:'Mỗi trận lần đầu dưới nửa máu hồi 12 HP',skillType:'heal',bonus:{heal:12}},
+{id:'lenh',name:'Lệnh Hồ Xung',title:'Độc Cô Truyền Nhân',glyph:'令',hp:90,skill:'Độc Cô Cửu Kiếm',desc:'Gây 20 sát thương và phá 8 hộ thể của địch.',passive:'Kiếm pháp +3 sát thương',skillType:'pierce',bonus:{sword:3}},
+{id:'lam',name:'Lâm Triều Anh',title:'Tổ sư Cổ Mộ',glyph:'林',hp:88,skill:'Ngọc Nữ Kiếm Pháp',desc:'Gây 13 sát thương, làm địch suy yếu 2 lượt.',passive:'Địch suy yếu chịu thêm 3 sát thương',skillType:'trick',bonus:{weak:3}},
+{id:'kieu',name:'Kiều Phong',title:'Tiêu Phong · Bang chủ Cái Bang',glyph:'喬',hp:112,skill:'Hàng Long Thập Bát Chưởng',desc:'Gây 30 sát thương và nhận 6 hộ thể.',passive:'Đòn đánh đầu tiên mỗi trận +5 sát thương',skillType:'strike',bonus:{opening:5}}
+];
+const bosses=[
+{name:'Tả Lãnh Thiền',title:'Chưởng môn Tung Sơn',glyph:'嵩',hp:90,damage:12,weak:false},
+{name:'Âu Dương Phong',title:'Tây Độc',glyph:'毒',hp:112,damage:14,weak:true},
+{name:'Kim Luân Pháp Vương',title:'Mật Tông Kim Cương',glyph:'輪',hp:125,damage:16,weak:false},
+{name:'Tảo Địa Tăng',title:'Thiếu Lâm Thần Tăng',glyph:'僧',hp:145,damage:17,weak:false},
+{name:'Thành Côn',title:'Viên Chân đại sư',glyph:'塵',hp:118,damage:15,weak:true},
+{name:'Đông Phương Bất Bại',title:'Giáo chủ Nhật Nguyệt Thần Giáo',glyph:'東',hp:175,damage:20,weak:true}
+];
+const cards=[
+{name:'Giáng Long Thập Bát Chưởng',type:'attack',cost:2,damage:19,desc:'Chưởng lực dũng mãnh',tag:'掌'},
+{name:'Đả Cẩu Bổng Pháp',type:'attack',cost:1,damage:12,desc:'Liên kích linh hoạt',tag:'棒'},
+{name:'Độc Cô Cửu Kiếm',type:'attack',cost:2,damage:22,desc:'Kiếm ý phá chiêu',tag:'劍'},
+{name:'Cửu Âm Chân Kinh',type:'skill',cost:1,block:9,desc:'Vận chuyển âm nhu nội lực',tag:'陰'},
+{name:'Cửu Dương Thần Công',type:'skill',cost:2,block:15,heal:4,desc:'Hộ thể và hồi khí',tag:'陽'},
+{name:'Lăng Ba Vi Bộ',type:'skill',cost:1,block:8,draw:1,desc:'Thân pháp né tránh',tag:'步'},
+{name:'Nhất Dương Chỉ',type:'attack',cost:1,damage:11,weak:1,desc:'Chỉ lực điểm huyệt',tag:'指'},
+{name:'Kim Cương Bất Hoại',type:'skill',cost:2,block:20,desc:'Hộ thể cương mãnh',tag:'金'},
+{name:'Ám Nhiên Tiêu Hồn Chưởng',type:'attack',cost:2,damage:25,desc:'Chưởng lực bi thương',tag:'魂'},
+{name:'Thất Thương Quyền',type:'attack',cost:2,damage:18,weak:1,desc:'Quyền kình chấn động',tag:'拳'},
+{name:'Hoa Sơn Kiếm Pháp',type:'attack',cost:1,damage:13,desc:'Kiếm chiêu chính tông',tag:'華'},
+{name:'Ngọc Nữ Tâm Kinh',type:'skill',cost:1,block:10,heal:3,desc:'Song tu tâm pháp',tag:'玉'}
+];
+const gear=[
+{id:'y-thien',name:'Ỷ Thiên Kiếm',slot:'weapon',label:'Vũ khí',rarity:'Thần khí',stats:{attack:5},desc:'+5 sát thương kiếm'},
+{id:'do-long',name:'Đồ Long Đao',slot:'weapon',label:'Vũ khí',rarity:'Thần khí',stats:{attack:6},desc:'+6 sát thương mọi đòn'},
+{id:'huyen-thiet',name:'Huyền Thiết Trọng Kiếm',slot:'weapon',label:'Vũ khí',rarity:'Truyền thuyết',stats:{attack:8},desc:'+8 sát thương, phong cách trọng kiếm'},
+{id:'kim-ty',name:'Kim Ty Giáp',slot:'armor',label:'Giáp',rarity:'Hiếm',stats:{hp:18,block:2},desc:'+18 sinh lực tối đa, +2 hộ thể mỗi lượt'},
+{id:'bach-ngoc',name:'Bạch Ngọc Quan',slot:'head',label:'Mũ',rarity:'Hiếm',stats:{hp:10},desc:'+10 sinh lực tối đa'},
+{id:'quan-am',name:'Quan Âm Ngọc Bội',slot:'neck',label:'Vòng cổ',rarity:'Quý',stats:{hp:8,heal:2},desc:'+8 sinh lực, hồi 2 HP sau chiến thắng'},
+{id:'long-van',name:'Long Văn Hộ Uyển',slot:'hands',label:'Hộ uyển',rarity:'Quý',stats:{block:3},desc:'+3 hộ thể mỗi lượt'},
+{id:'dap-tuyet',name:'Đạp Tuyết Vô Ngân',slot:'feet',label:'Giày',rarity:'Truyền thuyết',stats:{block:4},desc:'+4 hộ thể mỗi lượt'},
+{id:'cuu-am',name:'Cửu Âm Chân Kinh',slot:'manual',label:'Bí kíp',rarity:'Thần khí',stats:{attack:2,heal:2},desc:'+2 sát thương, hồi 2 HP mỗi lượt'},
+{id:'cuu-duong',name:'Cửu Dương Thần Công',slot:'manual',label:'Bí kíp',rarity:'Thần khí',stats:{hp:15,block:2},desc:'+15 sinh lực, +2 hộ thể mỗi lượt'},
+{id:'ngoc-nu',name:'Ngọc Nữ Tâm Kinh',slot:'manual',label:'Bí kíp',rarity:'Truyền thuyết',stats:{block:5},desc:'+5 hộ thể mỗi lượt'},
+{id:'do-co',name:'Độc Cô Kiếm Phổ',slot:'manual',label:'Bí kíp',rarity:'Thần khí',stats:{attack:4},desc:'+4 sát thương kiếm'}
+];
+const regions=['Trung Nguyên','Đào Hoa Đảo','Thiếu Lâm Tự','Quang Minh Đỉnh','Hoa Sơn Luận Kiếm','Hắc Mộc Nhai'];
+const $=id=>document.getElementById(id);
+let s={hero:0,hp:100,maxHp:100,enemy:0,enemyHp:90,enemyMax:90,energy:3,block:0,enemyBlock:0,turn:1,gold:50,wins:0,hand:[],deck:[],usedSkill:false,weak:0,firstLow:false,attackCount:0,bag:gear.map(x=>x.id),equipped:{},selectedGear:null,log:[],stage:0,firstTurn:true};
+const cloneDeck=()=>[...cards,...cards.slice(0,4)].sort(()=>Math.random()-.5);
+function say(t){$('log').textContent=t}
+function stats(){let h=heroes[s.hero],e=Object.values(s.equipped).map(id=>gear.find(x=>x.id===id)).filter(Boolean);let z={attack:0,hp:0,block:0,heal:0};e.forEach(x=>Object.keys(x.stats).forEach(k=>z[k]=(z[k]||0)+x.stats[k]));return z}
+function maxHp(){return heroes[s.hero].hp+stats().hp}
+function startFight(){s.maxHp=maxHp();s.hp=Math.min(s.hp||s.maxHp,s.maxHp);s.enemy=s.stage%bosses.length;let b=bosses[s.enemy];s.enemyHp=s.enemyMax=b.hp;s.enemyBlock=0;s.block=0;s.energy=3;s.turn=1;s.usedSkill=false;s.weak=0;s.attackCount=0;s.deck=cloneDeck();s.hand=[];draw(5);s.firstTurn=true;say('Đối thủ '+b.name+' xuất hiện! Hãy chọn tuyệt kỹ và thẻ võ công.');render()}
+function draw(n){for(let i=0;i<n;i++){if(!s.deck.length)s.deck=cloneDeck();s.hand.push(s.deck.pop())}}
+function damageEnemy(n){let b=Math.max(0,n-s.enemyBlock);s.enemyBlock=Math.max(0,s.enemyBlock-n);s.enemyHp=Math.max(0,s.enemyHp-b);$('enemy').classList.add('hit');setTimeout(()=>$('enemy').classList.remove('hit'),300);if(s.enemyHp<=0)winFight()}
+function winFight(){s.wins++;s.gold+=25+Math.floor(Math.random()*15);s.hp=Math.min(maxHp(),s.hp+8+stats().heal);say('Chiến thắng! Nhận vàng, hồi sinh lực và mở khóa trận tiếp theo.');s.stage++;setTimeout(()=>{if(s.stage%3===0){s.bag.push(gear[Math.floor(Math.random()*gear.length)].id);say('Nhặt được trang bị mới! Hãy mở Túi đồ để xem.')}startFight()},1100)}
+function play(i){let c=s.hand[i];if(!c||s.energy<c.cost||s.enemyHp<=0)return;s.energy-=c.cost;s.hand.splice(i,1);if(c.damage){let bonus=stats().attack+(c.name.includes('Chưởng')?heroes[s.hero].bonus.attack||0:0);s.attackCount++;if(s.hero===2&&s.attackCount%3===0)bonus+=5;if(s.hero===7&&s.attackCount===1)bonus+=5;damageEnemy(c.damage+bonus);if(c.weak)s.weak=Math.max(s.weak,c.weak)}if(c.block)s.block+=c.block+stats().block;if(c.heal)s.hp=Math.min(maxHp(),s.hp+c.heal);if(c.draw)draw(c.draw);say('Thi triển '+c.name+'! '+c.desc+'.');render()}
+function useSkill(){if(s.usedSkill||s.enemyHp<=0)return;let h=heroes[s.hero];s.usedSkill=true;if(h.skillType==='strike')damageEnemy(22+(s.weak?8:0)+stats().attack);if(h.skillType==='trick'){damageEnemy(14);s.weak=2;draw(1)}if(h.skillType==='guard'){s.block+=18;s.evade=true}if(h.skillType==='heal'){s.hp=Math.min(maxHp(),s.hp+18);s.block+=10}if(h.skillType==='pierce'){s.enemyBlock=Math.max(0,s.enemyBlock-8);damageEnemy(20+stats().attack)}say(h.name+' thi triển '+h.skill+'!');render()}
+function endTurn(){if(s.enemyHp<=0)return;let b=bosses[s.enemy];let hit=b.damage+(s.turn%3===0?5:0);if(s.weak>0)hit=Math.max(1,Math.floor(hit*.65));if(s.evade){s.evade=false;hit=0}let absorbed=Math.min(s.block,hit);s.block-=absorbed;let rest=hit-absorbed;s.hp=Math.max(0,s.hp-rest);s.weak=Math.max(0,s.weak-1);if(s.hp<=0){say('Bạn đã bại trận. Nhấn Chơi mới để thử lại.');$('end-turn').disabled=true}else{s.turn++;s.energy=3;s.block=stats().block;draw(5);s.usedSkill=false;s.attackCount=0;say(b.name+' phản công '+hit+' sát thương. Đến lượt bạn!')}render()}
+function render(){let h=heroes[s.hero],b=bosses[s.enemy],st=stats();$('battle-name').textContent=h.name;$('battle-title').textContent=h.title;$('battle-portrait').textContent=h.glyph;$('enemy-name').textContent=b.name;$('enemy-title').textContent=b.title;$('enemy-art').textContent=b.glyph;$('player-hp').style.width=(s.hp/maxHp()*100)+'%';$('player-hp-text').textContent=s.hp+' / '+maxHp()+' Sinh lực';$('enemy-hp').style.width=(s.enemyHp/s.enemyMax*100)+'%';$('enemy-hp-text').textContent=s.enemyHp+' / '+s.enemyMax+' Sinh lực';$('energy').textContent=s.energy;$('block').textContent=s.block;$('gold').textContent=s.gold;$('wins').textContent=s.wins;$('turn-label').textContent='Lượt '+s.turn;$('intent').textContent='Ý đồ: '+b.damage+' sát thương'+(s.turn%3===0?' + cường hóa':'');$('hand').innerHTML=s.hand.map((c,i)=>'<button class="card '+c.type+'" data-card="'+i+'"><span class="cost">'+c.cost+'⚡</span><span class="card-art">'+c.tag+'</span><b>'+c.name+'</b><small>'+c.desc+'</small><strong>'+(c.damage?'⚔ '+(c.damage+st.attack):'🛡 '+(c.block+st.block))+'</strong></button>').join('');document.querySelectorAll('[data-card]').forEach(x=>x.onclick=()=>play(+x.dataset.card));$('use-skill').disabled=s.usedSkill;$('status').textContent='Bài trên tay: '+s.hand.length+' · Nội tại: '+h.passive;$('end-turn').disabled=s.hp<=0}
+function renderHeroes(){$('hero-grid').innerHTML=heroes.map((h,i)=>'<button class="hero-card '+(i===s.hero?'chosen':'')+'" data-hero="'+i+'"><span class="hero-glyph">'+h.glyph+'</span><b>'+h.name+'</b><small>'+h.title+'</small><small>'+h.hp+' HP</small><em>'+h.skill+'</em></button>').join('');document.querySelectorAll('[data-hero]').forEach(x=>x.onclick=()=>{s.hero=+x.dataset.hero;s.hp=heroes[s.hero].hp;s.usedSkill=false;$('skill-desc').textContent=heroes[s.hero].desc;renderHeroes();startFight()});$('skill-desc').textContent=heroes[s.hero].desc}
+function renderGear(){$('slots').innerHTML=['weapon','head','armor','neck','hands','feet','manual'].map(slot=>{let g=gear.find(x=>x.id===s.equipped[slot]);return '<div class="slot"><span>'+({weapon:'⚔ Vũ khí',head:'冠 Mũ',armor:'🛡 Giáp',neck:'📿 Vòng cổ',hands:'🥋 Hộ uyển',feet:'靴 Giày',manual:'📜 Bí kíp'}[slot])+'</span><b>'+(g?g.name:'Chưa trang bị')+'</b><small>'+(g?g.desc:'Ô trang bị trống')+'</small>'+(g?'<button data-unequip="'+slot+'">Tháo</button>':'')+'</div>'}).join('');$('bag').innerHTML=s.bag.map((id,i)=>{let g=gear.find(x=>x.id===id);return '<article class="gear"><small>'+g.rarity+' · '+g.label+'</small><b>'+g.name+'</b><p>'+g.desc+'</p><button data-equip="'+i+'">Trang bị</button></article>'}).join('');document.querySelectorAll('[data-equip]').forEach(x=>x.onclick=()=>{let i=+x.dataset.equip,g=gear.find(y=>y.id===s.bag[i]);if(!g)return;let old=s.equipped[g.slot];if(old)s.bag.push(old);s.equipped[g.slot]=g.id;s.bag.splice(i,1);s.hp=Math.min(s.hp,maxHp());renderGear();render()});document.querySelectorAll('[data-unequip]').forEach(x=>x.onclick=()=>{let slot=x.dataset.unequip;s.bag.push(s.equipped[slot]);delete s.equipped[slot];renderGear();render()})}
+function renderCodex(){$('regions').innerHTML=regions.map((r,i)=>'<article class="region '+(i<=s.stage?'open':'locked')+'"><small>HỒI '+(i+1)+'</small><b>'+r+'</b><p>'+(i<=s.stage?'Đã khai mở':'Chưa khai mở')+'</p></article>').join('');$('bosses').innerHTML=bosses.map(b=>'<article class="boss-card"><span>'+b.glyph+'</span><b>'+b.name+'</b><small>'+b.title+'</small><small>'+b.hp+' HP · '+b.damage+' công kích</small></article>').join('')}
+function save(){localStorage.setItem('wulin-save-v1',JSON.stringify(s));say('Đã lưu tiến trình trên thiết bị này.')}
+function load(){try{let v=JSON.parse(localStorage.getItem('wulin-save-v1'));if(v){s={...s,...v};s.maxHp=maxHp();s.hp=Math.min(s.hp,s.maxHp)}}catch{}}
+document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(y=>y.classList.remove('active'));x.classList.add('active');$(x.dataset.tab).classList.add('active')});
+$('end-turn').onclick=endTurn;$('use-skill').onclick=useSkill;$('save').onclick=save;$('reset').onclick=()=>{localStorage.removeItem('wulin-save-v1');location.reload()};
+load();renderHeroes();renderGear();renderCodex();if(!s.hand.length)startFight();else render();
+</script>
+<style>
+:global(body){margin:0;background:#11191d;color:#eee0c2;font-family:Georgia,'Times New Roman',serif}.game{max-width:1450px;margin:auto;padding:clamp(12px,3vw,34px);min-height:100vh;background:linear-gradient(#11191de8,#11191df2),url('/images/scenes/wuxia-mountains.svg') center/cover fixed}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #806344;padding-bottom:18px}.eyebrow{letter-spacing:.25em;color:#d4ad70;font-size:.75rem}.top h1{font-size:clamp(2rem,5vw,4rem);margin:.2rem 0;color:#e8c98e;letter-spacing:.08em}.sub,.muted{color:#c6b99e}.top-actions{display:flex;gap:8px}.game button{cursor:pointer;border:1px solid #a68a5c;background:#352b22;color:#f4dfb4;padding:10px 14px;font:inherit}.game button:hover,.game button.chosen{background:#75532d}.game button:disabled{opacity:.4;cursor:not-allowed}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab.active,.primary{background:#9b6b32!important;color:#fff4d8}.panel{display:none}.panel.active{display:block}.arena{display:grid;grid-template-columns:1fr 1fr;gap:18px}.enemy,.hero-combat{display:flex;gap:18px;align-items:center;background:#18262bdc;border:1px solid #8a714b;padding:18px;min-height:170px}.enemy-art,.portrait{width:120px;height:135px;flex-shrink:0;display:grid;place-items:center;font-size:4rem;background:radial-gradient(circle,#b98d50,#293238 68%);border:3px solid #c7a46d;color:#fff0cf}.portrait{background:radial-gradient(circle,#c9a46c,#293238 68%)}.enemy h2,.hero-info h2{margin:.2rem 0}.bar{height:13px;background:#443a34;border:1px solid #b39a70;margin:8px 0;max-width:380px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#9d342c,#e1a34d);width:100%}.stats{display:flex;gap:18px;margin-top:12px}.intent{color:#e4b46c}.combat-tools{display:flex;align-items:center;gap:18px;margin:18px 0;flex-wrap:wrap}.combat-tools #status{flex:1;color:#cdbb98}.hand{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.card{width:150px;min-height:205px;display:flex;flex-direction:column;align-items:center;gap:8px!important;position:relative;background:linear-gradient(150deg,#d9c59d,#92744f)!important;color:#241d16!important;border:3px solid #b28b4d!important;box-shadow:0 10px 22px #0008}.card.skill{background:linear-gradient(150deg,#c8d1c5,#718276)!important}.card .cost{position:absolute;top:6px;left:8px;background:#25343b;color:white;border-radius:50%;padding:5px 8px}.card-art{font-size:2.4rem;margin-top:20px}.card small{text-align:center}.card strong{margin-top:auto}.log{margin-top:20px;padding:14px;background:#0d1418cc;border-left:3px solid #bc9456;color:#e7d3a9;min-height:24px}.hero-grid,.gear-grid,.regions,.bosses{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.hero-card{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:190px}.hero-glyph{font-size:3.2rem;color:#edce8f}.hero-card em{font-size:.8rem;color:#d8b77c}.skill-box{margin-top:20px;padding:18px;border:1px solid #98774c;background:#1a282dcc}.inventory-layout{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:24px}.slots{display:grid;gap:10px}.slot,.gear,.region,.boss-card{background:#d7c49f;color:#2c2118;padding:14px;border:2px solid #84623a;display:flex;flex-direction:column;gap:7px}.slot small,.gear p,.boss-card small{color:#614c34}.gear{min-height:140px}.gear button{margin-top:auto}.region.open{border-color:#e4bd70}.region.locked{opacity:.5}.boss-card span{font-size:2rem;color:#81572c}.game footer{text-align:center;color:#b9a783;padding:35px 0 10px}@media(max-width:760px){.arena,.inventory-layout{grid-template-columns:1fr}.enemy,.hero-combat{padding:10px}.enemy-art,.portrait{width:78px;height:95px;font-size:2.7rem}.card{width:125px;min-height:185px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</Layout>
