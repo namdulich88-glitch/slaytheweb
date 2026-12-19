@@ -5,7 +5,7 @@ export default {
 	target: 'enemy',
 	damage: 14,
 	description: 'Deal 14 damage. The force of the Dragon-Subduing Palms shakes the enemy.',
-	image: 'the-angel-of-death.jpg',
+	image: 'wuxia-chuong-phap.svg',
 }
 
 export const upgrade = (card) => ({
