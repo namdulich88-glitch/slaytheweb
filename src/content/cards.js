@@ -21,6 +21,11 @@ const cardIndex = [
 	'terror',
 	'thunderclap',
 	'voodoo-gift',
+	'giang-long-thap-bat-chuong',
+	'da-cau-bong-phap',
+	'cuu-am-chan-kinh',
+	'lang-ba-vi-bo',
+	'doc-co-cuu-kiem',
 ]
 
 /**
