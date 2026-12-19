@@ -9,8 +9,8 @@
 /** @type {Deck} */
 export const deck1 = {
 	id: 'classic',
-	name: 'Classic',
-	cards: ['Defend', 'Defend', 'Defend', 'Defend', 'Strike', 'Strike', 'Strike', 'Strike', 'Strike', 'Bash'],
+	name: 'Vo Lam Co Ban',
+	cards: ['Defend', 'Defend', 'Defend', 'Defend', 'Strike', 'Strike', 'Strike', 'Strike', 'Strike', 'Giang Long Thap Bat Chuong', 'Da Cau Bong Phap', 'Lang Ba Vi Bo'],
 }
 
 /** @type {Deck} */
