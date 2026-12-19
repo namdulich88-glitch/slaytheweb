@@ -100,13 +100,17 @@ function addStarterDeck(state) {
 		createCard('Defend'),
 		createCard('Defend'),
 		createCard('Defend'),
-		createCard('Defend'),
 		createCard('Strike'),
 		createCard('Strike'),
 		createCard('Strike'),
 		createCard('Strike'),
-		createCard('Strike'),
-		createCard('Bash'),
+		createCard('Giang Long Thap Bat Chuong'),
+		createCard('Da Cau Bong Phap'),
+		createCard('Lang Ba Vi Bo'),
+		createCard('Vo Dang Truong Quyen'),
+		createCard('Hoa Son Kiem Phap'),
+		createCard('Nhat Duong Chi'),
+		createCard('Than Hanh Bach Bien'),
 	]
 	return produce(state, (draft) => {
 		draft.deck = deck
