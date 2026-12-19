@@ -5,7 +5,7 @@ export default {
 	target: 'player',
 	powers: {regen: 2},
 	description: 'Gain 2 Regen.',
-	image: 'the-angel-of-death.jpg',
+	image: 'wuxia-noi-cong.svg',
 }
 
 export const upgrade = (card) => ({
