@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#6d2734"/><stop offset="1" stop-color="#101a22"/></linearGradient><linearGradient id="robe" x2="1" y2="1"><stop stop-color="#e6b2a1"/><stop offset="1" stop-color="#6d2734"/></linearGradient><radialGradient id="halo"><stop stop-color="#e6b2a1" stop-opacity=".75"/><stop offset="1" stop-color="#e6b2a1" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="460" fill="url(#bg)"/><circle cx="180" cy="145" r="130" fill="url(#halo)"/>
+<path d="M0 370 65 270l45 45 70-105 70 105 45-45 65 100v90H0Z" fill="#14232a" opacity=".8"/>
+<path d="M65 460q5-130 75-165l40-20 40 20q70 35 75 165Z" fill="url(#robe)" stroke="#e6b2a1" stroke-width="5"/>
+<path d="M130 285q50 35 100 0l-20 70h-60Z" fill="#d9c8a4" opacity=".85"/>
+<path d="M132 145q-18-90 48-110 74 4 57 112l-18 83h-70Z" fill="#17191d"/>
+<ellipse cx="180" cy="164" rx="57" ry="76" fill="#d6ad8d"/>
+<path d="M124 147q-5-104 61-107 65 2 58 99l-20-42q-52 15-99-5Z" fill="#17191d"/>
+<path d="M140 170h22m36 0h22" stroke="#382a28" stroke-width="6" stroke-linecap="round"/><path d="M176 198q8 6 16 0" fill="none" stroke="#8b5147" stroke-width="4"/>
+<path d="M115 286q-35-75-18-135 20-30 33-14l-2 105 42 43Z" fill="#17191d"/><path d="M245 286q35-75 18-135-20-30-33-14l2 105-42 43Z" fill="#17191d"/>
+<path d="M65 365q115 48 230 0" fill="none" stroke="#e6b2a1" stroke-width="7" opacity=".9"/>
+<text x="180" y="395" text-anchor="middle" font-family="serif" font-size="54" fill="#f3dfb9">東</text>
+<text x="180" y="438" text-anchor="middle" font-family="serif" font-size="15" letter-spacing="4" fill="#e6b2a1">HẮC MỘC NHAI</text>
+<path d="M0 0h360v460H0Z" fill="#190c12" opacity=".12"/>
+</svg>
