@@ -26,6 +26,16 @@ const cardIndex = [
 	'cuu-am-chan-kinh',
 	'lang-ba-vi-bo',
 	'doc-co-cuu-kiem',
+	'am-nhien-tieu-hon-chuong',
+	'ngoc-nu-tam-kinh',
+	'cu-yen-phan-phi',
+	'vo-dang-truong-quyen',
+	'that-thuong-quyen',
+	'hoa-son-kiem-phap',
+	'kim-cuong-bat-hoai',
+	'nhat-duong-chi',
+	'than-hanh-bach-bien',
+	'nhat-kiem-tay-tay',
 ]
 
 /**
