@@ -12,7 +12,7 @@ A wuxia-themed adaptation of the open-source Slay the Web deck-building roguelik
 - Offline-first menu: remote leaderboard lookup and hosted font loading removed.
 - Windows helper scripts: `DONG_GOI_OFFLINE.bat` and `CHOI_GAME_OFFLINE.bat`.
 
-## Run on Windows
+## Playable wuxia build\n\n- Open `/play` for the standalone playable wuxia mode: select a hero, draw and play technique cards, use one hero ultimate per fight, fight a rotating boss roster, equip gear across weapon/head/armor/neck/hands/feet/manual slots, earn gold and equipment rewards, and save progress locally in the browser.\n- `/vo-lam` remains the hero/equipment/world codex.\n- Hero passives, gear stat bonuses, combat damage/block/healing, enemy intent, turn progression, rewards, and combat hit effects are wired into the standalone mode.\n- Original illustrated SVG portraits for eight heroes and six bosses are stored in `public/images/portraits/`.\n\n## Run on Windows
 
 1. Install Node.js LTS.
 2. Extract/clone this repository.
